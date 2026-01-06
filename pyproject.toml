@@ -1,0 +1,31 @@
+[project]
+name = "mp3millions"
+version = "0.1.0"
+description = "CLI tool to download and organize music from MP3Million.com"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.1.7",
+    "playwright>=1.49.0",
+    "httpx>=0.28.0",
+    "rich>=13.9.0",
+    "mutagen>=1.47.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.scripts]
+mp3millions = "mp3millions.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mp3millions"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
